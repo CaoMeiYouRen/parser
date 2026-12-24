@@ -31,7 +31,7 @@
   ],
   "main": "./dist/mercury.cjs",
   "module": "./dist/mercury.mjs",
-  "types": "./dist/mercury.d.cts",
+  "types": "./dist/mercury.d.ts",
   "exports": {
     ".": {
       "import": {
@@ -39,7 +39,7 @@
         "default": "./dist/mercury.mjs"
       },
       "require": {
-        "types": "./dist/mercury.d.cts",
+        "types": "./dist/mercury.d.ts",
         "default": "./dist/mercury.cjs"
       },
       "default": "./dist/mercury.cjs"
@@ -66,11 +66,11 @@
     "smoke:build": "node scripts/smoke-build.mjs",
     "release": "semantic-release",
     "release:dry": "semantic-release --dry-run --no-ci",
-    "lint:md": "lint-md README.md CONTRIBUTING.md RELEASE.md CODE_OF_CONDUCT.md CHANGELOG.md .github/ISSUE_TEMPLATE.md .github/PULL_REQUEST_TEMPLATE.md src/extractors/custom/README.md",
+    "lint:md": "lint-md README.md CONTRIBUTING.md RELEASE.md MIGRATION.md CODE_OF_CONDUCT.md CHANGELOG.md .github/ISSUE_TEMPLATE.md .github/PULL_REQUEST_TEMPLATE.md src/extractors/custom/README.md",
     "prepare": "husky"
   },
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=26.13.0"
   },
   "devDependencies": {
     "@babel/core": "^7.0.0",
@@ -123,11 +123,11 @@
     }
   },
   "lint-staged": {
-    "*.{js,mjs,cjs}": [
-      "eslint --fix"
-    ],
     "*.md": [
       "lint-md --fix"
+    ],
+    "*.{js,mjs,cjs,mts,ts,cts}": [
+      "eslint --fix"
     ]
   },
   "packageManager": "pnpm@11.28.5"

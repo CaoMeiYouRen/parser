@@ -148,8 +148,7 @@ Markdown 使用 `@lint-md/cli` 检查（`pnpm lint:md`），与 ESLint 一起由
 
 ### Node.js Version Requirements
 
-Postlight Parser requires Node.js `>= 20.19.0` (CI and release workflows use
-Node.js 24). `.nvmrc` is available for nvm users.
+Postlight Parser requires Node.js `>= 26.13.0`（CI 与 release workflow 使用 `26.13.1`，`.nvmrc` 已同步）。
 
 If you use [nvm](https://github.com/creationix/nvm) to manage Node.js versions
 and zsh (like [Oh-My-ZSH](https://github.com/robbyrussell/oh-my-zsh)), you can

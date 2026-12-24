@@ -7,10 +7,7 @@ on:
       - beta
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-  id-token: write # Required for npm trusted publishing (OIDC)
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
@@ -21,6 +18,12 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: npm
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write # Required for npm trusted publishing (OIDC)
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -29,14 +32,32 @@ jobs:
       - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version: "24"
+          node-version: "26.13.1"
           registry-url: "https://registry.npmjs.org"
           package-manager-cache: false
       - name: Show Node and npm versions
         run: |
           node --version
           npm --version
-      - run: pnpm install --frozen-lockfile
+      - name: Verify release baseline tag
+        env:
+          GITHUB_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(git tag --merged HEAD --list 'v*' --sort=-v:refname | head -n1)
+          if [ -z "$LATEST_TAG" ]; then
+            echo "::error::未找到 v* 基线 tag，拒绝由 semantic-release 发布（无 tag 时会计算 1.0.0，低于 npm 已有版本）。请先创建并推送与 npm latest 对齐的基线 tag。"
+            exit 1
+          fi
+          TAG_VERSION="${LATEST_TAG#v}"
+          NPM_LATEST=$(npm view @cao-mei-you-ren/postlight_parser version --registry=https://registry.npmjs.org/)
+          HIGHER=$(printf '%s\n%s\n' "$TAG_VERSION" "$NPM_LATEST" | sort -V | tail -n1)
+          if [ "$HIGHER" != "$TAG_VERSION" ]; then
+            echo "::error::基线 tag ${LATEST_TAG} 低于 npm latest ${NPM_LATEST}，拒绝发布；请先将基线对齐（如 v${NPM_LATEST}）。"
+            exit 1
+          fi
+          echo "Release baseline OK: tag=${LATEST_TAG}, npm latest=${NPM_LATEST}, ref=${GITHUB_REF}"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run lint:ci
       - run: pnpm run build
       - run: pnpm run smoke:build

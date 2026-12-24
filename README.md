@@ -18,7 +18,7 @@ Postlight Parser allows you to easily create custom parsers using simple JavaScr
 
 ### Installation
 
-需要 Node.js >= 20.19.0。
+需要 Node.js >= 26.13.0。
 
 ```bash
 # 使用 pnpm
