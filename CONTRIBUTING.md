@@ -197,22 +197,14 @@ model [described here](https://help.github.com/articles/creating-a-pull-request-
 
 ### Commit Style
 
-Commit messages should follow the format outlined below:
+提交信息遵循 Conventional Commits，主题与正文使用简体中文，type / scope 使用英文：
 
-`prefix: message in present tense`
+`<type>(<scope>): <主题>`
 
-|   Prefix | Description                                                              |
-| -------: | :----------------------------------------------------------------------- |
-|    chore | does not effect the production version of the app in any way.            |
-|     deps | add, update, or remove a dependency.                                     |
-|      doc | add, update, or remove documentation. no code changes.                   |
-|       dx | improve the development experience of parser core.                       |
-|     feat | a feature or enhancement. can be incredibly small.                       |
-|      fix | a bug fix for something that was broken.                                 |
-|     perf | add, update, or fix a test.                                              |
-| refactor | change code, but not functionality.                                      |
-|    style | change code style, like removing whitespace. no functional code changes. |
-|     test | add, update, or fix a test.                                              |
+常用 type：`feat`、`fix`、`docs`、`refactor`、`perf`、`test`、`build`、`ci`、`chore`、`revert`。
+
+- 破坏性变更需在 header 加 `!` 并包含 `BREAKING CHANGE:` footer，同时按规范补充 `Breaking-Review:` 人工确认记录。
+- 提交时由 Husky 触发 `commitlint`（`commitlint-config-cmyr`）校验。
 
 ### Code Reviews
 
