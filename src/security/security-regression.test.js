@@ -43,7 +43,7 @@ function gte(version, minimum) {
   const a = toVersionParts(version);
   const b = toVersionParts(minimum);
   for (let i = 0; i < 3; i += 1) {
-    if (a[i] !== b[i]) return a[i] > b[i];
+    if (a[i] !== b[i]) {return a[i] > b[i];}
   }
   return true;
 }

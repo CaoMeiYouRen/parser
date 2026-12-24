@@ -1,8 +1,8 @@
 import ellipsize from 'ellipsize';
 
+import { EXCERPT_META_SELECTORS } from './constants';
 import { extractFromMeta, stripTags } from '@/utils/dom';
 
-import { EXCERPT_META_SELECTORS } from './constants';
 
 export function clean(content, $, maxLength = 200) {
   content = content.replace(/[\s\n]+/g, ' ').trim();

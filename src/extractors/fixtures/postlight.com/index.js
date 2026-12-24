@@ -1,4 +1,4 @@
-var customExtractor = {
+const customExtractor = {
   domain: 'postlight.com',
   title: {
     selectors: ['h1'],

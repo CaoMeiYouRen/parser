@@ -1,7 +1,7 @@
 import assert from 'assert';
 
-import scoreBaseUrl from './score-base-url';
 import { makeBaseRegex } from '../score-links';
+import scoreBaseUrl from './score-base-url';
 
 describe('scoreBaseUrl(href, baseRegex)', () => {
   it('returns -25 if url does not contain the base url', () => {

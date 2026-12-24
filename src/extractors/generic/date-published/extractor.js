@@ -1,12 +1,12 @@
-import { cleanDatePublished } from '@/cleaners';
-import { extractFromMeta, extractFromSelectors } from '@/utils/dom';
-import { extractFromUrl } from '@/utils/text';
-
 import {
   DATE_PUBLISHED_META_TAGS,
   DATE_PUBLISHED_SELECTORS,
   DATE_PUBLISHED_URL_RES,
 } from './constants';
+import { cleanDatePublished } from '@/cleaners';
+import { extractFromMeta, extractFromSelectors } from '@/utils/dom';
+import { extractFromUrl } from '@/utils/text';
+
 
 const GenericDatePublishedExtractor = {
   extract({ $, url, metaCache }) {
@@ -20,16 +20,16 @@ const GenericDatePublishedExtractor = {
       metaCache,
       false
     );
-    if (datePublished) return cleanDatePublished(datePublished);
+    if (datePublished) {return cleanDatePublished(datePublished);}
 
     // Second, look through our selectors looking for potential
     // date_published's.
     datePublished = extractFromSelectors($, DATE_PUBLISHED_SELECTORS);
-    if (datePublished) return cleanDatePublished(datePublished);
+    if (datePublished) {return cleanDatePublished(datePublished);}
 
     // Lastly, look to see if a dately string exists in the URL
     datePublished = extractFromUrl(url, DATE_PUBLISHED_URL_RES);
-    if (datePublished) return cleanDatePublished(datePublished);
+    if (datePublished) {return cleanDatePublished(datePublished);}
 
     return null;
   },

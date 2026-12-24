@@ -1,7 +1,7 @@
+import { normalizeSpaces } from '../text';
+import { HEADER_TAG_LIST } from './constants';
 import { getWeight } from '@/extractors/generic/content/scoring';
 
-import { HEADER_TAG_LIST } from './constants';
-import { normalizeSpaces } from '../text';
 
 export default function cleanHeaders($article, $, title = '') {
   $(HEADER_TAG_LIST, $article).each((index, header) => {

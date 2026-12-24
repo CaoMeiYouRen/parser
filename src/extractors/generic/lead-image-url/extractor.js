@@ -1,11 +1,7 @@
-import { extractFromMeta } from '@/utils/dom';
-import { cleanImage } from '@/cleaners';
-
 import {
   LEAD_IMAGE_URL_META_TAGS,
   LEAD_IMAGE_URL_SELECTORS,
 } from './constants';
-
 import {
   scoreImageUrl,
   scoreAttr,
@@ -14,6 +10,10 @@ import {
   scoreByDimensions,
   scoreByPosition,
 } from './score-image';
+import { extractFromMeta } from '@/utils/dom';
+import { cleanImage } from '@/cleaners';
+
+
 
 // Given a resource, try to find the lead image URL from within
 // it. Like content and next page extraction, uses a scoring system
@@ -46,7 +46,7 @@ const GenericLeadImageUrlExtractor = {
     if (imageUrl) {
       cleanUrl = cleanImage(imageUrl);
 
-      if (cleanUrl) return cleanUrl;
+      if (cleanUrl) {return cleanUrl;}
     }
 
     // Next, try to find the "best" image via the content.
@@ -60,7 +60,7 @@ const GenericLeadImageUrlExtractor = {
       const $img = $(img);
       const src = $img.attr('src');
 
-      if (!src) return;
+      if (!src) {return;}
 
       let score = scoreImageUrl(src);
       score += scoreAttr($img);
@@ -80,7 +80,7 @@ const GenericLeadImageUrlExtractor = {
     if (topScore > 0) {
       cleanUrl = cleanImage(topUrl);
 
-      if (cleanUrl) return cleanUrl;
+      if (cleanUrl) {return cleanUrl;}
     }
 
     // If nothing else worked, check to see if there are any really
@@ -91,19 +91,19 @@ const GenericLeadImageUrlExtractor = {
       const src = $node.attr('src');
       if (src) {
         cleanUrl = cleanImage(src);
-        if (cleanUrl) return cleanUrl;
+        if (cleanUrl) {return cleanUrl;}
       }
 
       const href = $node.attr('href');
       if (href) {
         cleanUrl = cleanImage(href);
-        if (cleanUrl) return cleanUrl;
+        if (cleanUrl) {return cleanUrl;}
       }
 
       const value = $node.attr('value');
       if (value) {
         cleanUrl = cleanImage(value);
-        if (cleanUrl) return cleanUrl;
+        if (cleanUrl) {return cleanUrl;}
       }
     }
 

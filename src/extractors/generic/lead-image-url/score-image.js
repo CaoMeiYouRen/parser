@@ -1,3 +1,4 @@
+import { PHOTO_HINTS_RE } from '../content/scoring/constants';
 import {
   POSITIVE_LEAD_IMAGE_URL_HINTS_RE,
   NEGATIVE_LEAD_IMAGE_URL_HINTS_RE,
@@ -5,7 +6,6 @@ import {
   JPG_RE,
 } from './constants';
 
-import { PHOTO_HINTS_RE } from '../content/scoring/constants';
 
 function getSig($node) {
   return `${$node.attr('class') || ''} ${$node.attr('id') || ''}`;

@@ -23,7 +23,7 @@ export default function extractCleanNode(
   // Drop small images and spacer images
   // Only do this is defaultCleaner is set to true;
   // this can sometimes be too aggressive.
-  if (defaultCleaner) cleanImages(article, $);
+  if (defaultCleaner) {cleanImages(article, $);}
 
   // Make links absolute
   makeLinksAbsolute(article, $, url);
@@ -49,7 +49,7 @@ export default function extractCleanNode(
   // too many in-article lists being removed. Consider a better
   // way to detect menus particularly and remove them.
   // Also optionally running, since it can be overly aggressive.
-  if (defaultCleaner) cleanTags(article, $, cleanConditionally);
+  if (defaultCleaner) {cleanTags(article, $, cleanConditionally);}
 
   // Remove empty paragraph nodes
   removeEmpty(article, $);

@@ -6,7 +6,7 @@ import getEncoding from './get-encoding';
 // Tests are bypassed in the browser because it has an encoding
 
 describe('getEncoding(str)', () => {
-  if (cheerio.browser) return;
+  if (cheerio.browser) {return;}
 
   it('returns the encoding as a string', () => {
     const contentType = 'text/html; charset=iso-8859-15';

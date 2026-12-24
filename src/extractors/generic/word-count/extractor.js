@@ -21,7 +21,7 @@ const getWordCountAlt = content => {
 const GenericWordCountExtractor = {
   extract({ content }) {
     let count = getWordCount(content);
-    if (count === 1) count = getWordCountAlt(content);
+    if (count === 1) {count = getWordCountAlt(content);}
     return count;
   },
 };

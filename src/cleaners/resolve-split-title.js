@@ -92,10 +92,10 @@ export default function resolveSplitTitle(title, url = '') {
   }
 
   let newTitle = extractBreadcrumbTitle(splitTitle, title);
-  if (newTitle) return newTitle;
+  if (newTitle) {return newTitle;}
 
   newTitle = cleanDomainFromTitle(splitTitle, url);
-  if (newTitle) return newTitle;
+  if (newTitle) {return newTitle;}
 
   // Fuzzy ratio didn't find anything, so this title is probably legit.
   // Just return it all.

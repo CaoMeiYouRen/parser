@@ -1,6 +1,6 @@
+import { DIV_TO_P_BLOCK_TAGS } from './constants';
 import { brsToPs, convertNodeTo } from '@/utils/dom';
 
-import { DIV_TO_P_BLOCK_TAGS } from './constants';
 
 function convertDivs($) {
   $('div').each((index, div) => {

@@ -107,7 +107,8 @@ pnpm smoke:build
 
 Postlight Parser is a test-driven application; each component has its own test file. Tests run against the Node.js build with Jest 30:
 
-- `Jest` 用于 Node 构建测试与构建产物校验
+- `Jest` 30 用于 230+ 测试套件 / 1285+ 测试用例与构建产物校验（`babel-jest` + 既有 Babel/Jest cheerio shim）
+- Vitest 5 迁移经评估成本过高（海量 Jest/Babel 依赖与构建校验夹具），本阶段保留 Jest 30，后续单独规划
 - 旧的 Karma / Browserify 浏览器构建与测试链路已移除，当前仅支持 Node.js
 
 For new code to be accepted, all node tests must pass. To run the required tests for local development, execute the following commands:
@@ -135,19 +136,15 @@ pnpm watch:test <test_file>
 
 #### JavaScript
 
-We use a slightly modified version of the Airbnb JavaScript [Style Guide](https://github.com/airbnb/javascript).
-To enforce this, all pull requests must pass [ESLint](http://eslint.org/) before
-they can merge.
+代码检查与格式化统一使用 ESLint 10 + `eslint-config-cmyr`（flat config，见 `eslint.config.mjs`）。
+所有改动必须在 `NODE_ENV=production` 下通过 `pnpm lint`（CI 使用 `pnpm lint:ci`，只阻断 error）。
+历史代码仍有大量既有样式 warning，新增与改动文件不得引入 error。
 
-All code is also formatted with [Prettier](https://github.com/prettier/prettier).
-This is done automatically when you commit code, so whether or not you use Prettier
-as you develop is up to you.
+提交时由 Husky 触发 `lint-staged`（`eslint --fix`）与 `commitlint`（Conventional Commits）。
 
 #### Markdown
 
-In addition to enforcing a JavaScript style guide, we also require that Markdown
-files pass [remarklint](https://github.com/wooorm/remark-lint) with the recommended
-preset. This helps keep our Markdown tidy and consistent.
+Markdown 使用 `@lint-md/cli` 检查（`pnpm lint:md`），与 ESLint 一起由 `pnpm lint:ci` 运行。
 
 ### Node.js Version Requirements
 

@@ -16,7 +16,7 @@ export default function stripUnlikelyCandidates($) {
       const $node = $(node);
       const classes = $node.attr('class');
       const id = $node.attr('id');
-      if (!id && !classes) return;
+      if (!id && !classes) {return;}
 
       const classAndId = `${classes || ''} ${id || ''}`;
       if (CANDIDATES_WHITELIST.test(classAndId)) {

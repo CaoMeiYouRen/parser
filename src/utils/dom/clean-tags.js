@@ -1,13 +1,13 @@
+
+import { normalizeSpaces } from '../text';
+import { CLEAN_CONDITIONALLY_TAGS, KEEP_CLASS } from './constants';
+import { linkDensity } from './index';
 import {
   getScore,
   setScore,
   getOrInitScore,
   scoreCommas,
 } from '@/extractors/generic/content/scoring';
-
-import { CLEAN_CONDITIONALLY_TAGS, KEEP_CLASS } from './constants';
-import { normalizeSpaces } from '../text';
-import { linkDensity } from './index';
 
 function removeUnlessContent($node, $, weight) {
   // Explicitly save entry-content-asset tags, which are
@@ -93,7 +93,7 @@ export default function cleanTags($article, $) {
     const $node = $(node);
     // If marked to keep, skip it
     if ($node.hasClass(KEEP_CLASS) || $node.find(`.${KEEP_CLASS}`).length > 0)
-      return;
+      {return;}
 
     let weight = getScore($node);
     if (!weight) {

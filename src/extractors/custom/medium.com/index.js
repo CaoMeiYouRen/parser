@@ -43,7 +43,7 @@ export const MediumExtractor = {
       // rewrite figures to pull out image and caption, remove rest
       figure: $node => {
         // ignore if figure has an iframe
-        if ($node.find('iframe').length > 0) return;
+        if ($node.find('iframe').length > 0) {return;}
 
         const $img = $node.find('img').slice(-1)[0];
         const $caption = $node.find('figcaption');
@@ -55,7 +55,7 @@ export const MediumExtractor = {
       // cleaner (author photo 48px, leading sentence images 79px, etc.).
       img: $node => {
         const width = parseInt($node.attr('width'), 10);
-        if (width < 100) $node.remove();
+        if (width < 100) {$node.remove();}
       },
     },
 

@@ -371,10 +371,10 @@ Parser.addExtractor(customExtractor);
 
 It's also possible to add a custom parser at runtime via the CLI.
 
-### 1. Create your custom extractor in a standalone file.
+### 1. Create your custom extractor in a standalone file
 
 ```javascript
-var customExtractor = {
+const customExtractor = {
   domain: 'postlight.com',
   title: {
     selectors: ['h1'],
@@ -395,7 +395,7 @@ var customExtractor = {
 module.exports = customExtractor;
 ```
 
-### 2. From the CLI, add the `--add-extractor` param:
+### 2. 通过 CLI 传入 `--add-extractor` 参数
 
 ```bash
 postlight-parser https://postlight.com/trackchanges/mercury-goes-open-source --add-extractor ./src/extractors/fixtures/postlight.com/index.js

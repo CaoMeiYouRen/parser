@@ -1,9 +1,9 @@
 import * as cheerioModule from 'cheerio';
 import iconv from 'iconv-lite';
 
-import { getEncoding } from '@/utils/text';
 import { fetchResource } from './utils';
 import { normalizeMetaTags, convertLazyLoadedImages, clean } from './utils/dom';
+import { getEncoding } from '@/utils/text';
 
 const cheerio = cheerioModule.default || cheerioModule;
 

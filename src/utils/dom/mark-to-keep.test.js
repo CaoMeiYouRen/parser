@@ -1,10 +1,10 @@
-import cheerio from 'cheerio';
 import assert from 'assert';
+import cheerio from 'cheerio';
 
 import { assertClean } from 'test-helpers';
 
-import { markToKeep } from './index';
 import { KEEP_CLASS } from './constants';
+import { markToKeep } from './index';
 
 describe('markToKeep($)', () => {
   it('marks elements that should be kept', () => {

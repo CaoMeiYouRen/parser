@@ -1,7 +1,7 @@
-import { convertNodeTo } from '@/utils/dom';
 
 import { HNEWS_CONTENT_SELECTORS } from './constants';
 import { scoreNode, setScore, getOrInitScore, addScore } from './index';
+import { convertNodeTo } from '@/utils/dom';
 
 function convertSpans($node, $) {
   if ($node.get(0)) {

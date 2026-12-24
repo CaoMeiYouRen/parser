@@ -1,8 +1,8 @@
+import { TITLE_SPLITTERS_RE } from './constants';
+import { resolveSplitTitle } from './index';
 import { stripTags } from '@/utils/dom';
 import { normalizeSpaces } from '@/utils/text';
 
-import { TITLE_SPLITTERS_RE } from './constants';
-import { resolveSplitTitle } from './index';
 
 export default function cleanTitle(title, { url, $ }) {
   // If title has |, :, or - in it, see if

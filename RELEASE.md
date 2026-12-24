@@ -22,7 +22,7 @@
 - `beta`：预发布（`prerelease: true`，npm dist-tag `beta`）
 - `tagFormat`：沿用 semantic-release 默认 `v${version}`
 
-当前仓库是浅克隆 / 远端尚未有 release tags，而 npm 已有 `3.0.0` ~ `3.0.3`，`package.json` 版本为 `3.0.2`。**首次启用 semantic-release 前必须由维护者确认版本基线**，否则 semantic-release 可能从 `1.0.0` 或低于 npm 现有版本的版本开始：
+当前仓库是浅克隆 / 远端尚未有 release tags，而 npm 已有 `3.0.0` ~ `3.0.3`，`package.json` 版本为 `3.0.2`。本地 `semantic-release` dry-run（`npmPublish: false`，仅验证插件加载/提交分析与 release notes）已确认：无 tag 时预测 next release 为 `1.0.0`，**首次启用 semantic-release 前必须由维护者确认版本基线**，否则会发布低于 npm 现有版本或错误的版本：
 
 1. **建议基线方案**：推送当前阶段提交前/后，在远端 `main` 的发布基线提交上创建并推送 `v3.0.3` tag（与 npm 已发布 latest 对齐），使后续提交按 change type 计算 > 3.0.3 的版本；本阶段未创建或推送任何 tag。
 2. **预发布优先方案**：先推送 `main` 分支基线并在 `beta` 分支触发 `semantic-release` 预发布（`*-beta.N`）；确认 npm 侧 Trusted Publisher 配置、provenance 与测试后再合并 `main` 做正式发布。

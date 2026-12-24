@@ -1,8 +1,5 @@
 import URL from 'url';
 
-import { getAttrs, isWordpress } from '@/utils/dom';
-import { removeAnchor, pageNumFromUrl } from '@/utils/text';
-
 import {
   scoreSimilarity,
   scoreLinkText,
@@ -15,6 +12,9 @@ import {
   scoreCapLinks,
   scoreNextLinkText,
 } from './utils';
+import { getAttrs, isWordpress } from '@/utils/dom';
+import { removeAnchor, pageNumFromUrl } from '@/utils/text';
+
 
 export function makeBaseRegex(baseUrl) {
   return new RegExp(`^${baseUrl}`, 'i');
@@ -52,7 +52,7 @@ export default function scoreLinks({
     const attrs = getAttrs(link);
 
     // if href is undefined, return
-    if (!attrs.href) return possiblePages;
+    if (!attrs.href) {return possiblePages;}
 
     const href = removeAnchor(attrs.href);
     const $link = $(link);

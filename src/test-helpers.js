@@ -1,6 +1,6 @@
 import assert from 'assert';
-import nock from 'nock'; // eslint-disable-line import/no-extraneous-dependencies
 import path from 'path';
+import nock from 'nock';
 import * as cheerioModule from 'cheerio';
 
 const cheerio = cheerioModule.default || cheerioModule;
@@ -30,10 +30,10 @@ export function record(name, options = {}) {
 
   return {
     before: () => {
-      if (cheerio.browser) return;
+      if (cheerio.browser) {return;}
       if (!has_fixtures) {
         try {
-          require(`../${fp}`); // eslint-disable-line global-require, import/no-dynamic-require, max-len
+          require(`../${fp}`); // eslint-disable-line global-require, max-len
           has_fixtures = true;
         } catch (e) {
           nock.recorder.rec({

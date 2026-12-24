@@ -1,6 +1,6 @@
+import { WHITELIST_ATTRS_RE, KEEP_CLASS } from './constants';
 import { getAttrs, setAttrs } from '@/utils/dom';
 
-import { WHITELIST_ATTRS_RE, KEEP_CLASS } from './constants';
 
 function removeAllButWhitelist($article, $) {
   $article.find('*').each((index, node) => {

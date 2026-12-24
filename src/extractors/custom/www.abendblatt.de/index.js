@@ -33,7 +33,7 @@ export const WwwAbendblattDeExtractor = {
     // before it's consumable content? E.g., unusual lazy loaded images
     transforms: {
       p: $node => {
-        if (!$node.hasClass('obfuscated')) return null;
+        if (!$node.hasClass('obfuscated')) {return null;}
         let o = '';
         let n = 0;
         for (let i = $node.text(); n < i.length; n += 1) {
@@ -59,7 +59,7 @@ export const WwwAbendblattDeExtractor = {
         return null;
       },
       div: $node => {
-        if (!$node.hasClass('obfuscated')) return null;
+        if (!$node.hasClass('obfuscated')) {return null;}
         let o = '';
         let n = 0;
         for (let i = $node.text(); n < i.length; n += 1) {

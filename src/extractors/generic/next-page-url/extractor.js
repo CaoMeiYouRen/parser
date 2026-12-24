@@ -1,7 +1,7 @@
 import URL from 'url';
 
-import { articleBaseUrl, removeAnchor } from '@/utils/text';
 import scoreLinks from './scoring/score-links';
+import { articleBaseUrl, removeAnchor } from '@/utils/text';
 
 // Looks for and returns next page url
 // for multi-page articles
@@ -24,7 +24,7 @@ const GenericNextPageUrlExtractor = {
     });
 
     // If no links were scored, return null
-    if (!scoredLinks) return null;
+    if (!scoredLinks) {return null;}
 
     // now that we've scored all possible pages,
     // find the biggest one.

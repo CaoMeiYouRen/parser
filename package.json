@@ -55,9 +55,8 @@
     "postlight-parser": "cli.js"
   },
   "scripts": {
-    "lint": "eslint . --fix",
-    "lint:ci": "remark . && eslint .",
-    "lint-fix-quiet": "eslint --fix --quiet",
+    "lint": "pnpm lint:md && cross-env NODE_ENV=production eslint .",
+    "lint:ci": "pnpm lint:md && cross-env NODE_ENV=production eslint . --quiet",
     "build": "tsdown",
     "build:ci": "pnpm build && pnpm test:build",
     "test": "pnpm test:node",
@@ -66,7 +65,9 @@
     "watch:test": "cross-env TZ=UTC NODE_OPTIONS=--experimental-vm-modules jest --watch",
     "smoke:build": "node scripts/smoke-build.mjs",
     "release": "semantic-release",
-    "release:dry": "semantic-release --dry-run --no-ci"
+    "release:dry": "semantic-release --dry-run --no-ci",
+    "lint:md": "lint-md README.md CONTRIBUTING.md RELEASE.md CODE_OF_CONDUCT.md CHANGELOG.md .github/ISSUE_TEMPLATE.md .github/PULL_REQUEST_TEMPLATE.md src/extractors/custom/README.md",
+    "prepare": "husky"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -76,31 +77,22 @@
     "@babel/plugin-transform-runtime": "^7.0.0",
     "@babel/preset-env": "^7.0.0",
     "@babel/runtime": "^7.0.0",
+    "@lint-md/cli": "^3.0.0",
     "@types/node": "^22.0.0",
     "babel-core": "^7.0.0-bridge.0",
-    "babel-eslint": "^10.0.1",
     "babel-jest": "^30.5.2",
-    "babel-plugin-module-alias": "^1.6.0",
     "babel-plugin-module-resolver": "^3.1.2",
+    "commitlint": "^21.3.0",
+    "commitlint-config-cmyr": "^2.0.0",
     "conventional-changelog-cmyr-config": "^3.1.3",
     "cross-env": "^7.0.3",
     "difflib": "github:postlight/difflib.js",
-    "eslint": "^5.12.0",
-    "eslint-config-airbnb": "^17.1.0",
-    "eslint-config-prettier": "^6.1.0",
-    "eslint-import-resolver-babel-module": "^2.2.1",
-    "eslint-plugin-babel": "^5.3.0",
-    "eslint-plugin-import": "^2.14.0",
-    "eslint-plugin-jsx-a11y": "^6.1.2",
-    "eslint-plugin-react": "^7.12.3",
-    "husky": "^3.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-cmyr": "^3.0.0",
+    "husky": "^9.1.7",
     "jest": "^30.5.2",
-    "lint-staged": "^8.1.0",
+    "lint-staged": "^17.7.1",
     "nock": "^13.5.6",
-    "prettier": "^1.15.3",
-    "remark-cli": "^7.0.0",
-    "remark-lint": "^6.0.4",
-    "remark-preset-lint-recommended": "^3.0.2",
     "semantic-release": "^26.0.3",
     "semantic-release-cmyr-config": "^1.1.2",
     "tsdown": "^0.23.12",
@@ -130,21 +122,12 @@
       "optional": true
     }
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  },
   "lint-staged": {
-    "*.js": [
-      "eslint --fix",
-      "prettier --write",
-      "git add"
+    "*.{js,mjs,cjs}": [
+      "eslint --fix"
     ],
-    "*.{json,css,md}": [
-      "remark .",
-      "prettier --write",
-      "git add"
+    "*.md": [
+      "lint-md --fix"
     ]
   },
   "packageManager": "pnpm@11.28.5"

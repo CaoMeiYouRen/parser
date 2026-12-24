@@ -1,5 +1,5 @@
 import assert from 'assert';
-import nock from 'nock'; // eslint-disable-line import/no-extraneous-dependencies
+import nock from 'nock';
 import { record } from 'test-helpers';
 import Parser from './mercury';
 

@@ -1,10 +1,10 @@
+import GenericExtractor from './generic';
 import Cleaners from '@/cleaners';
 import { convertNodeTo, makeLinksAbsolute } from '@/utils/dom';
-import GenericExtractor from './generic';
 
 // Remove elements by an array of selectors
 export function cleanBySelectors($content, $, { clean }) {
-  if (!clean) return $content;
+  if (!clean) {return $content;}
 
   $(clean.join(','), $content).remove();
 
@@ -13,7 +13,7 @@ export function cleanBySelectors($content, $, { clean }) {
 
 // Transform matching elements
 export function transformElements($content, $, { transforms }) {
-  if (!transforms) return $content;
+  if (!transforms) {return $content;}
 
   Reflect.ownKeys(transforms).forEach(key => {
     const $matches = $(key, $content);
@@ -68,11 +68,11 @@ function findMatchingSelector($, selectors, extractHtml, allowMultiple) {
 export function select(opts) {
   const { $, type, extractionOpts, extractHtml = false } = opts;
   // Skip if there's not extraction for this type
-  if (!extractionOpts) return null;
+  if (!extractionOpts) {return null;}
 
   // If a string is hardcoded for a type (e.g., Wikipedia
   // contributors), return the string
-  if (typeof extractionOpts === 'string') return extractionOpts;
+  if (typeof extractionOpts === 'string') {return extractionOpts;}
 
   const { selectors, defaultCleaner = true, allowMultiple } = extractionOpts;
 
@@ -85,7 +85,7 @@ export function select(opts) {
     overrideAllowMultiple
   );
 
-  if (!matchingSelector) return null;
+  if (!matchingSelector) {return null;}
 
   function transformAndClean($node) {
     makeLinksAbsolute($node, $, opts.url || '');
@@ -196,7 +196,7 @@ function extractResult(opts) {
 
   // If nothing matches the selector, and fallback is enabled,
   // run the Generic extraction
-  if (fallback) return GenericExtractor[type](opts);
+  if (fallback) {return GenericExtractor[type](opts);}
 
   return null;
 }
@@ -205,7 +205,7 @@ const RootExtractor = {
   extract(extractor = GenericExtractor, opts) {
     const { contentOnly, extractedTitle } = opts;
     // This is the generic extractor. Run its extract method
-    if (extractor.domain === '*') return extractor.extract(opts);
+    if (extractor.domain === '*') {return extractor.extract(opts);}
 
     opts = {
       ...opts,

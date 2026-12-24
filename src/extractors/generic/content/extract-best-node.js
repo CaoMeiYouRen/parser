@@ -1,6 +1,6 @@
+import { scoreContent, findTopCandidate } from './scoring';
 import { stripUnlikelyCandidates, convertToParagraphs } from '@/utils/dom';
 
-import { scoreContent, findTopCandidate } from './scoring';
 
 // Using a variety of scoring techniques, extract the content most
 // likely to be article text.

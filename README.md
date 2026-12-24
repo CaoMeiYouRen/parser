@@ -14,7 +14,7 @@ Postlight Parser powers [Postlight Reader](https://reader.postlight.com/), a bro
 
 Postlight Parser allows you to easily create custom parsers using simple JavaScript and CSS selectors. This allows you to proactively manage parsing and migration edge cases. There are [many examples available](https://github.com/postlight/parser/tree/master/src/extractors/custom) along with [documentation](https://github.com/postlight/parser/blob/master/src/extractors/custom/README.md).
 
-## How? Like this.
+## How? Like this
 
 ### Installation
 

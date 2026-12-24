@@ -1,5 +1,5 @@
-import cheerio from 'cheerio';
 import assert from 'assert';
+import cheerio from 'cheerio';
 
 import withinComment from './within-comment';
 

@@ -1,6 +1,6 @@
 import assert from 'assert';
-import cheerio from 'cheerio';
 import URL from 'url';
+import cheerio from 'cheerio';
 
 import getExtractor from 'extractors/get-extractor';
 import { excerptContent } from 'utils/text';

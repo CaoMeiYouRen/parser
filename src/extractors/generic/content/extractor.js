@@ -1,10 +1,10 @@
 import * as cheerioModule from 'cheerio';
 
+import extractBestNode from './extract-best-node';
 import { nodeIsSufficient } from '@/utils/dom';
 import { cleanContent } from '@/cleaners';
 import { normalizeSpaces } from '@/utils/text';
 
-import extractBestNode from './extract-best-node';
 
 const cheerio = cheerioModule.default || cheerioModule;
 
