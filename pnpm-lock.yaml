@@ -136,6 +136,9 @@ importers:
       typescript:
         specifier: ^5.5.4
         version: 5.9.3
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
 
 packages:
 
@@ -9838,8 +9841,7 @@ snapshots:
 
   yallist@3.1.1: {}
 
-  yaml@2.9.1:
-    optional: true
+  yaml@2.9.1: {}
 
   yargs-parser@15.0.3:
     dependencies:
