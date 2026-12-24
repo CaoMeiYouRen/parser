@@ -1,6 +1,6 @@
-# 发布流程（npm Trusted Publishing / OIDC）
+# 发布流程（semantic-release + npm Trusted Publishing / OIDC）
 
-本项目通过 GitHub Actions 的 npm Trusted Publishing（OIDC）发布，不使用 `NPM_TOKEN` 或 `NODE_AUTH_TOKEN`。工作流文件为 `.github/workflows/release.yml`，仅由 `v*` tag push 触发，不监听分支 push。
+本项目通过 GitHub Actions 运行 `semantic-release`，并使用 npm Trusted Publishing（OIDC）发布，不使用 `NPM_TOKEN` 或 `NODE_AUTH_TOKEN`。工作流文件为 `.github/workflows/release.yml`，在 `main` 与 `beta` 分支收到 push 时运行；`semantic-release` 负责版本计算、CHANGELOG、Git tag / GitHub Release 与 npm 发布。
 
 ## 前置配置（npmjs.com，仅首次）
 
@@ -12,13 +12,29 @@
 - Environment name：留空（workflow 未使用 GitHub Environment）
 - Allowed actions：如面板提供该选项，允许直接 `npm publish`（以及按需要的 dist-tag 管理）；provenance 由 trusted publishing 自动生成
 
-前置要求：GitHub 仓库为 public；支持 Trusted Publishing 的环境需要 Node.js >= 22.14、npm CLI >= 11.5.1（workflow 使用 Node.js 24 与 pnpm 11）。
+前置要求：GitHub 仓库为 public；支持 Trusted Publishing 的环境要求 Node.js >= 22.14、npm CLI >= 11.5.1（workflow 使用 Node.js 24；`publishConfig.provenance` 与 `@semantic-release/npm` 14.x 的 OIDC 路径已配置）。
+
+## 分支与默认版本策略
+
+`release.config.mjs` 配置：
+
+- `main`：正式发布（`latest`）
+- `beta`：预发布（`prerelease: true`，npm dist-tag `beta`）
+- `tagFormat`：沿用 semantic-release 默认 `v${version}`
+
+当前仓库是浅克隆 / 远端尚未有 release tags，而 npm 已有 `3.0.0` ~ `3.0.3`，`package.json` 版本为 `3.0.2`。**首次启用 semantic-release 前必须由维护者确认版本基线**，否则 semantic-release 可能从 `1.0.0` 或低于 npm 现有版本的版本开始：
+
+1. **建议基线方案**：推送当前阶段提交前/后，在远端 `main` 的发布基线提交上创建并推送 `v3.0.3` tag（与 npm 已发布 latest 对齐），使后续提交按 change type 计算 > 3.0.3 的版本；本阶段未创建或推送任何 tag。
+2. **预发布优先方案**：先推送 `main` 分支基线并在 `beta` 分支触发 `semantic-release` 预发布（`*-beta.N`）；确认 npm 侧 Trusted Publisher 配置、provenance 与测试后再合并 `main` 做正式发布。
+3. **破坏性变更方案**：阶段 1 将 Node 运行时最低要求提升至 `>= 20.19.0`，阶段 3 移除旧浏览器构建/改变发布链路；如按 semver 作为 major 变更处理，需在提交或 release 配置中明确确认 `4.0.0`（或 `4.0.0-beta.1`）策略后再触发。不要在未确认前推送正式分支/tag。
 
 ## 发布步骤
 
-1. 确认工作区干净，更新 `package.json` 的 `version` 至高于 npm 已发布版本的唯一版本。由于依赖修复将运行时要求提升到 Node.js >= 20.19.0，发布前需确认大版本 / 预发布策略；不要在未确认时打正式 tag。
-2. 本地验证：`pnpm install --frozen-lockfile && pnpm run lint:ci && pnpm run build && pnpm run smoke:build && pnpm test:node`。
-3. 提交版本变更，创建并推送 tag：`git tag vX.Y.Z && git push origin vX.Y.Z`（tag 需与 package.json version 对应）。
-4. `.github/workflows/release.yml` 在 tag push 后运行 lint、构建、构建冒烟与测试，并执行 `npm publish --provenance --access public`。发布后检查 GitHub Actions 日志与 npm provenance 信息。
+1. 在 npmjs.com 完成上面的 Trusted Publisher 配置；确认远端仓库为 public。
+2. 维护者确认首次版本基线/预发布策略（见上），推送经 Review Gate Pass 的代码到 `main`（正式）或 `beta`（预发布）。
+3. `.github/workflows/release.yml` 在 push 后依次执行：Node/npm 版本打印、`pnpm install --frozen-lockfile`、`pnpm run lint:ci`、`pnpm run build`、`pnpm run smoke:build`、`pnpm test:node`、`npm pack --dry-run`、`pnpm run release`（`GITHUB_TOKEN` 仅用于 GitHub Release/tag/回写 CHANGELOG；npm 认证由 `id-token: write` OIDC + `semantic-release` npm 插件完成）。
+4. 观察 GitHub Actions 日志与 npm provenance；如触发失败，检查 npm Trusted Publisher 的仓库/工作流文件名/环境名与实际 workflow 是否完全一致。
 
-不要在 workflow 中添加 `NPM_TOKEN` / `NODE_AUTH_TOKEN`；trusted publisher 的 `id-token: write` 权限提供短期 OIDC 凭据。
+本地验证可运行 `pnpm run release:dry`（不带 OIDC/GitHub 发布权限时可能在后端 auth 检查处停止，此命令不会发布或推送）；本地必须通过 `pnpm run build && pnpm run smoke:build && CI=true pnpm test:node`。
+
+不要在任何 workflow 或仓库文件中加入 `NPM_TOKEN` / `NODE_AUTH_TOKEN`。

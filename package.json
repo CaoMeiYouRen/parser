@@ -64,7 +64,9 @@
     "test:node": "cross-env TZ=UTC NODE_OPTIONS=--experimental-vm-modules jest --json --outputFile test-output.json",
     "test:build": "cross-env TZ=UTC NODE_OPTIONS=--experimental-vm-modules jest scripts/check-build.test.js",
     "watch:test": "cross-env TZ=UTC NODE_OPTIONS=--experimental-vm-modules jest --watch",
-    "smoke:build": "node scripts/smoke-build.mjs"
+    "smoke:build": "node scripts/smoke-build.mjs",
+    "release": "semantic-release",
+    "release:dry": "semantic-release --dry-run --no-ci"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -80,6 +82,7 @@
     "babel-jest": "^30.5.2",
     "babel-plugin-module-alias": "^1.6.0",
     "babel-plugin-module-resolver": "^3.1.2",
+    "conventional-changelog-cmyr-config": "^3.1.3",
     "cross-env": "^7.0.3",
     "difflib": "github:postlight/difflib.js",
     "eslint": "^5.12.0",
@@ -98,6 +101,8 @@
     "remark-cli": "^7.0.0",
     "remark-lint": "^6.0.4",
     "remark-preset-lint-recommended": "^3.0.2",
+    "semantic-release": "^26.0.3",
+    "semantic-release-cmyr-config": "^1.1.2",
     "tsdown": "^0.23.12",
     "typescript": "^5.5.4"
   },

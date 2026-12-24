@@ -2,11 +2,14 @@ name: Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+      - beta
 
 permissions:
-  contents: read
+  contents: write
+  issues: write
+  pull-requests: write
   id-token: write # Required for npm trusted publishing (OIDC)
 
 concurrency:
@@ -14,13 +17,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
-    name: Publish to npm
+  release:
+    name: Release
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7.2.0
@@ -28,11 +32,6 @@ jobs:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
           package-manager-cache: false
-      - name: Verify tag matches package.json version
-        env:
-          GITHUB_REF_NAME: ${{ github.ref_name }}
-        run: |
-          node -e "const pkg=require('./package.json'); const tag=process.env.GITHUB_REF_NAME.replace(/^v/, ''); if (pkg.version !== tag) { console.error('Tag ' + process.env.GITHUB_REF_NAME + ' does not match package.json version ' + pkg.version); process.exit(1); }"
       - name: Show Node and npm versions
         run: |
           node --version
@@ -41,6 +40,9 @@ jobs:
       - run: pnpm run lint:ci
       - run: pnpm run build
       - run: pnpm run smoke:build
-      - run: npm pack --dry-run
       - run: pnpm test:node
-      - run: npm publish --provenance --access public
+      - run: npm pack --dry-run
+      - name: Release (semantic-release + npm OIDC)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm run release
