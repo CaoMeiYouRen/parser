@@ -35,8 +35,6 @@ import Parser from '@cao-mei-you-ren/postlight_parser';
 
 Parser.parse(url).then(result => console.log(result));
 
-// NOTE: When used in the browser, you can omit the URL argument
-// and simply run `Parser.parse()` to parse the current page.
 ```
 
 The result looks like this:

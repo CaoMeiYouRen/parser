@@ -84,7 +84,7 @@ pnpm build
 pnpm smoke:build
 ```
 
-Full historical build/test commands:
+完整本地构建与测试命令：
 
 ```bash
 # Clone this repository from GitHub.
@@ -96,31 +96,31 @@ cd parser
 # Install local dependencies.
 pnpm install
 
-# Run the node release
+# Run the node release build
 pnpm build
 
-# Build the web release
-pnpm build:web
+# Run offline build smoke (CJS/ESM/CLI)
+pnpm smoke:build
 ```
 
 ### Testing
 
-Postlight Parser is a test-driven application; each component has its own test file. Tests are run for both node and web builds. Our testing frameworks are:
+Postlight Parser is a test-driven application; each component has its own test file. Tests run against the Node.js build with Jest 30:
 
-- `Jest` for the node build
-- `Karma` for the web build
+- `Jest` 用于 Node 构建测试与构建产物校验
+- 旧的 Karma / Browserify 浏览器构建与测试链路已移除，当前仅支持 Node.js
 
-For new code to be accepted, all tests must pass in both environments. To run the required tests for local development, execute the following commands:
+For new code to be accepted, all node tests must pass. To run the required tests for local development, execute the following commands:
 
 ```bash
-# Run the full test suite once, for both node and the browser
+# Run the node test suite
 pnpm test
 
-# Run the tests for node build only
+# Run the node tests directly
 pnpm test:node
 
-# Run the tests for web build only
-pnpm test:web
+# Run the built artifact check test
+pnpm test:build
 
 # Run the tests in node, then re-run tests on file changes.
 # If an optional <test_file> string is passed, only tests

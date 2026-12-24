@@ -28,12 +28,13 @@ const articleHtml = `<!DOCTYPE html>
 const artifacts = [
   'dist/mercury.cjs',
   'dist/mercury.mjs',
-  'dist/mercury.d.ts',
+  'dist/mercury.d.cts',
   'dist/mercury.d.mts',
 ]
 artifacts.forEach(file => {
   assert.equal(fs.existsSync(path.join(rootDir, file)), true, `missing build artifact: ${file}`)
 })
+assert.equal(fs.existsSync(path.join(rootDir, pkg.types)), true, `missing types entry: ${pkg.types}`)
 
 async function verifyParser(label, module) {
   const Parser = module.default || module

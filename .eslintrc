@@ -39,9 +39,7 @@
       "error",
       {
         "devDependencies": [
-          "**/*.test.js",
-          "scripts/proxy-browser-test.js",
-          "rollup.config*js"
+          "**/*.test.js"
         ]
       }
     ],

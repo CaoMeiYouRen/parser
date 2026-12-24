@@ -4,7 +4,6 @@ import cheerio from 'cheerio';
 import getEncoding from './get-encoding';
 
 // Tests are bypassed in the browser because it has an encoding
-// A shim is used /src/shims/iconv-lite.js to decrease load size
 
 describe('getEncoding(str)', () => {
   if (cheerio.browser) return;

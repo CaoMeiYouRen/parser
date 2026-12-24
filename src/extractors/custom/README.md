@@ -202,7 +202,7 @@ git clone git@github.com:postlight/parser.git
 
 cd parser
 
-yarn install
+pnpm install
 ```
 
 If you don't have already have watchman installed, you'll also need to install that:
@@ -219,25 +219,19 @@ If not, go ahead and create a new git branch for your custom extractor:
 git checkout -b feat-new-yorker-extractor
 ```
 
-### Step 1: Generate your custom parser
+### Step 1: Create your custom parser
 
-If we don't already have a parser for the site you want to contribute, you're ready to generate a new custom parser. To do so, run:
-
-```bash
-yarn generate-parser
-```
-
-This script will prompt you to paste a link to an article you want to parse. The URL you choose will serve as the example your parser will test against. The script will also generate your custom parser and some barebones (and failing) tests for your parser.
+如果目标站点尚无自定义 parser，请参考 `src/extractors/custom` 下现有目录，手动创建 `index.js` 与 `index.test.js`（旧的交互式 generator 与 Rollup 构建链已移除）。测试 fixtures 直接复用现有抓取或 nock 测试方式。
 
 For our New Yorker example, we're going to use [this story](http://www.newyorker.com/tech/elements/hacking-cryptography-and-the-countdown-to-quantum-computing).
 
-When the generator script completes, you'll be prompted to run:
+创建后运行：
 
 ```bash
-yarn watch:test www.newyorker.com
+pnpm watch:test www.newyorker.com
 ```
 
-This will run the tests for the parser you just generated, which should fail (which makes sense — you haven't written any selectors yet!). Your goal now is to follow the instructions in the generated `www.newyorker.com/index.test.js` and `www.newyorker.com/index.js` files until they pass!
+This will run the tests for the parser you are developing, which should initially fail until selectors are implemented. Your goal is to follow the instructions in `www.newyorker.com/index.test.js` and `www.newyorker.com/index.js` until they pass!
 
 ### Step 2: Passing your first test: Title extraction
 
