@@ -3,6 +3,8 @@ import { defineConfig } from 'tsup'
 
 export default defineConfig({
     platform: 'node', // 目标平台
+    target: 'node20', // 与 package.json engines (>=20.19) 对齐
+    treeshake: true, // 移除未引用模块，减少产物体积
     entry: ['src/mercury.js'],
     format: ['cjs', 'esm'],
     outExtension({ format }) {
@@ -36,7 +38,7 @@ export default defineConfig({
     dts: true,
     minify: false, // 缩小输出
     shims: true, // 注入 cjs 和 esm 填充代码，解决 import.meta.url 和 __dirname 的兼容问题
-    esbuildOptions(options,) { // 设置编码格式
+    esbuildOptions(options) { // 设置编码格式
         options.charset = 'utf8'
     },
     // external: [], // 排除的依赖项

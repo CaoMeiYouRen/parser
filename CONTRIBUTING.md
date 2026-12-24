@@ -76,23 +76,31 @@ This section of the document outlines how to build, run, and test Postlight Pars
 
 ### Building
 
-To build the Postlight Parser locally, execute the following commands:
+To build the Postlight Parser locally (pnpm 11):
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm smoke:build
+```
+
+Full historical build/test commands:
 
 ```bash
 # Clone this repository from GitHub.
-git clone https://github.com/postlight/parser.git
+git clone https://github.com/CaoMeiYouRen/parser.git
 
 # Navigate into the root of this repository.
 cd parser
 
 # Install local dependencies.
-yarn install
+pnpm install
 
 # Run the node release
-yarn build
+pnpm build
 
 # Build the web release
-yarn build:web
+pnpm build:web
 ```
 
 ### Testing
@@ -106,21 +114,21 @@ For new code to be accepted, all tests must pass in both environments. To run th
 
 ```bash
 # Run the full test suite once, for both node and the browser
-yarn test
+pnpm test
 
 # Run the tests for node build only
-yarn test:node
+pnpm test:node
 
 # Run the tests for web build only
-yarn test:web
+pnpm test:web
 
 # Run the tests in node, then re-run tests on file changes.
 # If an optional <test_file> string is passed, only tests
 # matching that string will be re-run.
 #
-# E.g., `yarn watch:test nytimes` will run the tests for
+# E.g., `pnpm watch:test nytimes` will run the tests for
 # `./src/extractors/custom/www.www.nytimes.com/index.test.js`
-yarn watch:test <test_file>
+pnpm watch:test <test_file>
 ```
 
 ### Code Style
@@ -143,9 +151,8 @@ preset. This helps keep our Markdown tidy and consistent.
 
 ### Node.js Version Requirements
 
-Postlight Parser is built against Node `>= v12.8.1`. Since this is the
-version we run in our CI environments, we recommend you use it when working on
-the codebase.
+Postlight Parser requires Node.js `>= 20.19.0` (CI and release workflows use
+Node.js 24). `.nvmrc` is available for nvm users.
 
 If you use [nvm](https://github.com/creationix/nvm) to manage Node.js versions
 and zsh (like [Oh-My-ZSH](https://github.com/robbyrussell/oh-my-zsh)), you can
@@ -189,8 +196,8 @@ model [described here](https://help.github.com/articles/creating-a-pull-request-
 - [x] You have added tests for modifications you made to the codebase.
 - [x] You have updated any documentation in the source code comments for APIs
       that you may have changed.
-- [x] You have no linter errors to correct after running `yarn lint`.
-- [x] You have run the test suite via `yarn test` and it passed.
+- [x] You have no linter errors to correct after running `pnpm lint`.
+- [x] You have run the test suite via `pnpm test` and it passed.
 
 ### Commit Style
 

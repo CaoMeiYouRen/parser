@@ -1,6 +1,6 @@
 # Postlight Parser - Extracting content from chaos
 
-[![CircleCI](https://circleci.com/gh/postlight/parser.svg?style=svg&circle-token=3026c2b527d3767750e767872d08991aeb4f8f10)](https://circleci.com/gh/postlight/mercury-parser) [![Greenkeeper badge](https://badges.greenkeeper.io/postlight/mercury-parser.svg)](https://greenkeeper.io/) [![Apache License][license-apach-badge]][license-apach] [![MITC License][license-mit-badge]][license-mit]
+[![CI](https://github.com/CaoMeiYouRen/parser/actions/workflows/ci.yml/badge.svg)](https://github.com/CaoMeiYouRen/parser/actions/workflows/ci.yml) [![Apache License][license-apach-badge]][license-apach] [![MITC License][license-mit-badge]][license-mit]
 [![Gitter chat](https://badges.gitter.im/postlight/mercury.png)](https://gitter.im/postlight/mercury)
 
 [license-apach-badge]: https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square
@@ -18,18 +18,20 @@ Postlight Parser allows you to easily create custom parsers using simple JavaScr
 
 ### Installation
 
-```bash
-# If you're using yarn
-yarn add @postlight/parser
+需要 Node.js >= 20.19.0。
 
-# If you're using npm
-npm install @postlight/parser
+```bash
+# 使用 pnpm
+pnpm add @cao-mei-you-ren/postlight_parser
+
+# 使用 npm
+npm install @cao-mei-you-ren/postlight_parser
 ```
 
 ### Usage
 
 ```javascript
-import Parser from '@postlight/parser';
+import Parser from '@cao-mei-you-ren/postlight_parser';
 
 Parser.parse(url).then(result => console.log(result));
 
@@ -113,9 +115,9 @@ Postlight Parser also ships with a CLI, meaning you can use it from your command
 
 ```bash
 # Install Postlight Parser globally
-yarn global add @postlight/parser
+pnpm add -g @cao-mei-you-ren/postlight_parser
 #   or
-npm -g install @postlight/parser
+npm -g install @cao-mei-you-ren/postlight_parser
 
 # Then
 postlight-parser https://postlight.com/trackchanges/mercury-goes-open-source

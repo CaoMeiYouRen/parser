@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* eslint-disable */
 
-const Parser = require('./dist/mercury');
+const ParserModule = require('./dist/mercury.cjs');
+const Parser = ParserModule.default || ParserModule;
 const package_info = require('./package.json');
 const argv = require('yargs-parser')(process.argv.slice(2));
 
@@ -97,7 +98,7 @@ Usage:\n\
       console.error(e);
     }
     const reportBug =
-      'If you believe this was an error, please file an issue at:\n\n    https://github.com/postlight/parser/issues/new';
+      'If you believe this was an error, please file an issue at:\n\n    https://github.com/CaoMeiYouRen/parser/issues/new';
     console.error(`\n${reportBug}\n`);
     process.exit(1);
   }
@@ -107,5 +108,6 @@ Usage:\n\
   extend || e,
   extendList || l,
   header || h,
-  addExtractor || x
+  addExtractor || x,
+  version
 );
