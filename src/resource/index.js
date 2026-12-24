@@ -1,9 +1,11 @@
-import cheerio from 'cheerio';
+import * as cheerioModule from 'cheerio';
 import iconv from 'iconv-lite';
 
 import { getEncoding } from '@/utils/text';
 import { fetchResource } from './utils';
 import { normalizeMetaTags, convertLazyLoadedImages, clean } from './utils/dom';
+
+const cheerio = cheerioModule.default || cheerioModule;
 
 const Resource = {
   // Create a Resource.
@@ -67,12 +69,12 @@ const Resource = {
 
   encodeDoc({ content, contentType, alreadyDecoded = false }) {
     if (alreadyDecoded) {
-      return cheerio.load(content);
+      return cheerio.load(content, { scriptingEnabled: false });
     }
 
     const encoding = getEncoding(contentType);
     let decodedContent = iconv.decode(content, encoding);
-    let $ = cheerio.load(decodedContent);
+    let $ = cheerio.load(decodedContent, { scriptingEnabled: false });
     // after first cheerio.load, check to see if encoding matches
     const contentTypeSelector = cheerio.browser
       ? 'meta[http-equiv=content-type]'
@@ -85,7 +87,7 @@ const Resource = {
     // if encodings in the header/body dont match, use the one in the body
     if (metaContentType && properEncoding !== encoding) {
       decodedContent = iconv.decode(content, properEncoding);
-      $ = cheerio.load(decodedContent);
+      $ = cheerio.load(decodedContent, { scriptingEnabled: false });
     }
 
     return $;

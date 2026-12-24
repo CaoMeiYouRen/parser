@@ -12,6 +12,7 @@
     "it": true,
     "fit": true,
     "jasmine": true,
+    "jest": true,
     "beforeEach": true,
     "beforeAll": true,
     "afterAll": true

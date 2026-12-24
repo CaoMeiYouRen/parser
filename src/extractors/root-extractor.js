@@ -231,6 +231,9 @@ const RootExtractor = {
     const date_published = extractResult({ ...opts, type: 'date_published' });
     const author = extractResult({ ...opts, type: 'author' });
     const next_page_url = extractResult({ ...opts, type: 'next_page_url' });
+    // dek 的 selector 可能位于正文节点内，正文清洗会移除正文里的标题/小节，
+    // 因此在正文提取前先从原始文档提取 dek，待 excerpt 生成后再做一次去重清洗。
+    let dek = extractResult({ ...opts, type: 'dek' });
     const content = extractResult({
       ...opts,
       type: 'content',
@@ -243,7 +246,9 @@ const RootExtractor = {
       content,
     });
     const excerpt = extractResult({ ...opts, type: 'excerpt', content });
-    const dek = extractResult({ ...opts, type: 'dek', content, excerpt });
+    if (dek) {
+      dek = Cleaners.dek(dek, { ...opts, excerpt, content });
+    }
     const word_count = extractResult({ ...opts, type: 'word_count', content });
     const direction = extractResult({ ...opts, type: 'direction', title });
     const { url, domain } = extractResult({

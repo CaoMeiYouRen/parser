@@ -60,8 +60,8 @@ describe('Generic Extractor Utils', () => {
               Here is some text
             <p>
               Here is more text
-            </p><div>And also this</div>
-            </p>
+            </p></p><div>And also this</div>
+            <p></p>
           `)
         );
       }

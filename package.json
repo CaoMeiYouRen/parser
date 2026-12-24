@@ -59,7 +59,7 @@
     "build:generator": "rollup -c scripts/rollup.config.js",
     "test_build": "rollup -c",
     "test": "yarn test:node && yarn test:web",
-    "test:node": "jest --json --outputFile test-output.json",
+    "test:node": "cross-env TZ=UTC NODE_OPTIONS=--experimental-vm-modules jest --json --outputFile test-output.json",
     "test:web": "node ./node_modules/karma/bin/karma start karma.conf.js --auto-watch",
     "test:build": "cd ./scripts && jest check-build.test.js",
     "test:build:web": "node ./scripts/proxy-browser-test.js",
@@ -68,7 +68,7 @@
     "generate-parser": "node ./dist/generate-custom-parser.js"
   },
   "engines": {
-    "node": ">=10"
+    "node": ">=20.19.0"
   },
   "devDependencies": {
     "@babel/core": "^7.0.0",
@@ -81,7 +81,7 @@
     "@types/node": "^22.0.0",
     "babel-core": "^7.0.0-bridge.0",
     "babel-eslint": "^10.0.1",
-    "babel-jest": "^23.4.2",
+    "babel-jest": "^30.5.2",
     "babel-plugin-module-alias": "^1.6.0",
     "babel-plugin-module-resolver": "^3.1.2",
     "babelify": "^10.0.0",
@@ -104,8 +104,7 @@
     "husky": "^3.0.0",
     "inquirer": "^7.0.0",
     "jasmine-core": "^2.5.2",
-    "jest": "^23.6.0",
-    "jest-cli": "^23.6.0",
+    "jest": "^30.5.2",
     "karma": "^6.3.16",
     "karma-browserify": "8.1.0",
     "karma-chrome-launcher": "^3.0.0",
@@ -115,7 +114,7 @@
     "karma-requirejs": "^1.1.0",
     "lint-staged": "^8.1.0",
     "mocha": "^6.0.0",
-    "nock": "^10.0.6",
+    "nock": "^13.5.6",
     "ora": "^4.0.0",
     "prettier": "^1.15.3",
     "remark-cli": "^7.0.0",
@@ -133,12 +132,13 @@
     "rollup-plugin-uglify": "^6.0.1",
     "tsup": "^8.2.3",
     "typescript": "^5.5.4",
-    "watchify": "^3.11.1"
+    "watchify": "^3.11.1",
+    "cross-env": "^7.0.3"
   },
   "dependencies": {
     "@babel/runtime-corejs2": "^7.2.0",
     "@postlight/ci-failed-test-reporter": "^1.0",
-    "cheerio": "^1.0.0-rc.12",
+    "cheerio": "^1.2.0",
     "ellipsize": "0.1.0",
     "iconv-lite": "0.5.0",
     "jquery": "^3.5.0",

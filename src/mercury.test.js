@@ -1,4 +1,5 @@
 import assert from 'assert';
+import nock from 'nock'; // eslint-disable-line import/no-extraneous-dependencies
 import { record } from 'test-helpers';
 import Parser from './mercury';
 
@@ -34,6 +35,9 @@ describe('Parser', () => {
     });
 
     it('returns an error on invalid content types', async () => {
+      nock('https://upload.wikimedia.org')
+        .get('/wikipedia/commons/5/52/Spacer.gif')
+        .reply(200, 'GIF89a', { 'content-type': 'image/gif' });
       const error = await Parser.parse(
         'https://upload.wikimedia.org/wikipedia/commons/5/52/Spacer.gif'
       );
@@ -50,7 +54,7 @@ describe('Parser', () => {
     });
 
     it('does washingtonpost', async () => {
-      jasmine.DEFAULT_TIMEOUT_INTERVAL = 10000;
+      jest.setTimeout(10000);
       const result = await Parser.parse(
         'https://www.washingtonpost.com/news/opinions/wp/2018/10/29/enough-platitudes-lets-name-names/'
       );
@@ -73,7 +77,7 @@ describe('Parser', () => {
     });
 
     it('does ars pagination', async () => {
-      jasmine.DEFAULT_TIMEOUT_INTERVAL = 10000;
+      jest.setTimeout(10000);
       const url =
         'https://arstechnica.com/gadgets/2016/08/the-connected-renter-how-to-make-your-apartment-smarter/';
       const result = await Parser.parse(url, { fetchAllPages: true });

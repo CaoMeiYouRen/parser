@@ -39,6 +39,7 @@ describe('cleanTags($)', () => {
             <p>What do you think?</p>
             <p>
             </p>
+            <p></p>
             <p>What do you think?</p>
           </div>
         `

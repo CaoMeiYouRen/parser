@@ -1,7 +1,9 @@
 import assert from 'assert';
 import nock from 'nock'; // eslint-disable-line import/no-extraneous-dependencies
 import path from 'path';
-import cheerio from 'cheerio';
+import * as cheerioModule from 'cheerio';
+
+const cheerio = cheerioModule.default || cheerioModule;
 
 // const fs = require('fs');
 

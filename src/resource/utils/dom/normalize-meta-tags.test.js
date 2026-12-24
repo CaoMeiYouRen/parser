@@ -8,7 +8,7 @@ describe('normalizeMetaTags($)', () => {
     // browser cheerio/jquery will remove/replace html, so result is different
     const test = cheerio.browser
       ? '<meta name="foo" value="bar">'
-      : '<html><meta name="foo" value="bar"></html>';
+      : '<html><head><meta name="foo" value="bar"></head><body></body></html>';
 
     const $ = cheerio.load('<html><meta name="foo" content="bar"></html>');
     const result = normalizeMetaTags($).html();
@@ -19,7 +19,7 @@ describe('normalizeMetaTags($)', () => {
   it('replaces "property" attributes with "name"', () => {
     const test = cheerio.browser
       ? '<meta value="bar" name="foo">'
-      : '<html><meta value="bar" name="foo"></html>';
+      : '<html><head><meta value="bar" name="foo"></head><body></body></html>';
 
     const $ = cheerio.load('<html><meta property="foo" value="bar"></html>');
     const result = normalizeMetaTags($).html();

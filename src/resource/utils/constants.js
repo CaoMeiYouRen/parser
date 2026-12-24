@@ -1,4 +1,6 @@
-import cheerio from 'cheerio';
+import * as cheerioModule from 'cheerio';
+
+const cheerio = cheerioModule.default || cheerioModule;
 
 // Browser does not like us setting user agent
 export const REQUEST_HEADERS = cheerio.browser

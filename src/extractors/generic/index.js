@@ -1,4 +1,4 @@
-import cheerio from 'cheerio';
+import * as cheerioModule from 'cheerio';
 import stringDirection from 'string-direction';
 
 import GenericContentExtractor from './content/extractor';
@@ -11,6 +11,8 @@ import GenericNextPageUrlExtractor from './next-page-url/extractor';
 import GenericUrlExtractor from './url/extractor';
 import GenericExcerptExtractor from './excerpt/extractor';
 import GenericWordCountExtractor from './word-count/extractor';
+
+const cheerio = cheerioModule.default || cheerioModule;
 
 const GenericExtractor = {
   // This extractor is the default for all domains
@@ -31,7 +33,7 @@ const GenericExtractor = {
     const { html, $ } = options;
 
     if (html && !$) {
-      const loaded = cheerio.load(html);
+      const loaded = cheerio.load(html, { scriptingEnabled: false });
       options.$ = loaded;
     }
 

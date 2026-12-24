@@ -1,5 +1,5 @@
 import URL from 'url';
-import cheerio from 'cheerio';
+import * as cheerioModule from 'cheerio';
 import TurndownService from 'turndown';
 
 import addCustomExtractor from '@/extractors/add-extractor';
@@ -10,6 +10,8 @@ import RootExtractor, {
 import collectAllPages from '@/extractors/collect-all-pages';
 import { validateUrl } from '@/utils';
 import Resource from '@/resource';
+
+const cheerio = cheerioModule.default || cheerioModule;
 
 const Parser = {
   /**
@@ -83,8 +85,9 @@ const Parser = {
     // console.log(`Using extractor for ${Extractor.domain}`);
 
     // if html still has not been set (i.e., url passed to Parser.parse),
-    // set html from the response of Resource.create
-    if (!html) {
+    // set html from the response of Resource.create.
+    // 调用方可能传入 Buffer（例如 fs.readFileSync），统一转成字符串，避免后续 DOM 操作把 Buffer 当成字节数组。
+    if (typeof html !== 'string' || !html) {
       html = $.html();
     }
 

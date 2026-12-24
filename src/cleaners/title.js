@@ -22,5 +22,9 @@ export default function cleanTitle(title, { url, $ }) {
   }
 
   // strip any html tags in the title text
-  return normalizeSpaces(stripTags(title, $).trim());
+  return normalizeSpaces(
+    stripTags(title, $)
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }

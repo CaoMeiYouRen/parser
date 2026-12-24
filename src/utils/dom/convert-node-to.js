@@ -6,21 +6,21 @@ export default function convertNodeTo($node, $, tag = 'p') {
     return $;
   }
   const attrs = getAttrs(node) || {};
+  const $replacement = $(`<${tag}></${tag}>`);
 
-  const attribString = Reflect.ownKeys(attrs)
-    .map(key => `${key}=${attrs[key]}`)
-    .join(' ');
-  let html;
+  Reflect.ownKeys(attrs).forEach(key => {
+    $replacement.attr(key, attrs[key]);
+  });
 
-  if ($.browser) {
+  if ($.browser && node.tagName.toLowerCase() === 'noscript') {
     // In the browser, the contents of noscript tags aren't rendered, therefore
     // transforms on the noscript tag (commonly used for lazy-loading) don't work
-    // as expected. This test case handles that
-    html =
-      node.tagName.toLowerCase() === 'noscript' ? $node.text() : $node.html();
+    // as expected. This test case handles that.
+    $replacement.text($node.text());
   } else {
-    html = $node.contents();
+    $replacement.append($node.contents());
   }
-  $node.replaceWith(`<${tag} ${attribString}>${html}</${tag}>`);
+
+  $node.replaceWith($replacement);
   return $;
 }

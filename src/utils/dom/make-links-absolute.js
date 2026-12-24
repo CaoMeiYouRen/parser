@@ -9,7 +9,13 @@ function absolutize($, rootUrl, attr) {
     const attrs = getAttrs(node);
     const url = attrs[attr];
     if (!url) return;
-    const absoluteUrl = URL.resolve(baseUrl || rootUrl, url);
+    let absoluteUrl;
+    try {
+      absoluteUrl = URL.resolve(baseUrl || rootUrl, url);
+    } catch (e) {
+      // 忽略无法解析的链接（例如畸形 data:/mw-data: 伪协议），避免恶意 HTML 导致整页解析失败。
+      return;
+    }
 
     setAttr(node, attr, absoluteUrl);
   });

@@ -1,9 +1,11 @@
-import cheerio from 'cheerio';
+import * as cheerioModule from 'cheerio';
 
 import { normalizeSpaces } from '@/utils/text';
 
+const cheerio = cheerioModule.default || cheerioModule;
+
 const getWordCount = content => {
-  const $ = cheerio.load(content);
+  const $ = cheerio.load(content, { scriptingEnabled: false });
   const $content = $('div').first();
   const text = normalizeSpaces($content.text());
   return text.split(/\s/).length;

@@ -1,10 +1,12 @@
-import cheerio from 'cheerio';
+import * as cheerioModule from 'cheerio';
 
 import { nodeIsSufficient } from '@/utils/dom';
 import { cleanContent } from '@/cleaners';
 import { normalizeSpaces } from '@/utils/text';
 
 import extractBestNode from './extract-best-node';
+
+const cheerio = cheerioModule.default || cheerioModule;
 
 const GenericContentExtractor = {
   defaultOpts: {
@@ -35,7 +37,7 @@ const GenericContentExtractor = {
   extract({ $, html, title, url }, opts) {
     opts = { ...this.defaultOpts, ...opts };
 
-    $ = $ || cheerio.load(html);
+    $ = $ || cheerio.load(html, { scriptingEnabled: false });
 
     // Cascade through our extraction-specific opts in an ordered fashion,
     // turning them off as we try to extract content.
@@ -50,7 +52,7 @@ const GenericContentExtractor = {
     // eslint-disable-next-line no-restricted-syntax
     for (const key of Reflect.ownKeys(opts).filter(k => opts[k] === true)) {
       opts[key] = false;
-      $ = cheerio.load(html);
+      $ = cheerio.load(html, { scriptingEnabled: false });
 
       node = this.getContentNode($, title, url, opts);
 
