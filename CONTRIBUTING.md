@@ -206,6 +206,7 @@ model [described here](https://help.github.com/articles/creating-a-pull-request-
 - 破坏性变更需在 header 加 `!` 并包含 `BREAKING CHANGE:` footer，同时按规范补充 `Breaking-Review:` 人工确认记录。
 - `Breaking-Review:` 是项目所有者/用户的人工确认记录，只能记录人工确认结果；AI 不得自行填写、代写或补造。破坏性变更未获得用户/维护者明确确认时，不得提交或发布。
 - 任何 release 触发（包括但不限于 push `main`/`beta`、打 tag、`workflow_dispatch`、`semantic-release`、`npm publish` 等）前必须取得用户明确人工确认；正式推送/触发前必须完成 `git log` 审计并将结果交用户确认，审计记录归档在 `docs/audits/`。AI 不得自动触发或发布 release。
+- Release 工作流仅允许人工 `workflow_dispatch`（需勾选 `confirm_release` 并选择 `main`/`beta` 分支），push `main`/`beta` 只触发 CI；Environment `npm` 需配置 required reviewers/protection 才会自动暂停审批，当前保护规则与 npm Trusted Publisher 的 Environment name 现状见 [RELEASE.md](./RELEASE.md)。
 - 提交时由 Husky 触发 `commitlint`（`commitlint-config-cmyr`）校验。
 
 ### Code Reviews
