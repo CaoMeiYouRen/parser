@@ -1,5 +1,12 @@
 # @cao-mei-you-ren/postlight_parser
 
+# [4.0.0-beta.2](https://github.com/CaoMeiYouRen/parser/compare/v4.0.0-beta.1...v4.0.0-beta.2) (2026-12-25)
+
+
+### 🐛 Bug Fixes
+
+* **ci:** 迁移 pnpm 11 构建脚本配置 ([73dd78c](https://github.com/CaoMeiYouRen/parser/commit/73dd78c))
+
 # [4.0.0-beta.1](https://github.com/CaoMeiYouRen/parser/compare/v3.0.3...v4.0.0-beta.1) (2026-12-25)
 
 
