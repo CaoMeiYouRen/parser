@@ -25,10 +25,43 @@ describe('semantic-release and npm OIDC release contract', () => {
         assert.equal(releaseWorkflow.name, 'Release')
         assert.deepEqual(ciWorkflow.on.push.branches, ['main', 'beta'])
         assert(ciWorkflow.on.pull_request !== undefined)
-        assert.deepEqual(releaseWorkflow.on.push.branches, ['main', 'beta'])
+        assert.equal(releaseWorkflow.on.push, undefined)
         assert.equal(releaseWorkflow.on.pull_request, undefined)
-        assert.equal(releaseWorkflow.on.workflow_dispatch, undefined)
         assert.equal(releaseWorkflow.on.tags, undefined)
+        assert(releaseWorkflow.on.workflow_dispatch !== undefined)
+        assert.equal(releaseWorkflow.on.workflow_dispatch.inputs.confirm_release.required, true)
+        assert.equal(releaseWorkflow.on.workflow_dispatch.inputs.confirm_release.type, 'boolean')
+    })
+
+    it('requires manual dispatch confirmation and runs git log audit before release', () => {
+        const steps = allReleaseSteps()
+        const confirmStep = steps.find((step) =>
+            String(step.name || '').includes('Verify manual release confirmation'),
+        )
+        assert(confirmStep, 'missing manual release confirmation guard')
+
+        const confirmScript = String(confirmStep.run || '')
+        assert(confirmScript.includes('RELEASE_CONFIRMED'))
+        assert(confirmScript.includes('refs/heads/main|refs/heads/beta'))
+        assert(confirmScript.includes('exit 1'))
+
+        const auditIndex = steps.findIndex((step) =>
+            String(step.run || '').includes('node scripts/release-audit.mjs'),
+        )
+        const releaseIndex = steps.findIndex((step) =>
+            String(step.run || '').includes('pnpm run release'),
+        )
+        assert(auditIndex > -1, 'missing release git log audit step')
+        assert(releaseIndex > -1, 'missing release step')
+        assert(auditIndex < releaseIndex, 'release audit must run before release')
+        assert.equal(steps[auditIndex].env.RELEASE_BRANCH, '${{ github.ref_name }}')
+        assert(fs.existsSync(path.join(rootDir, 'scripts/release-audit.mjs')))
+
+        const checkout = steps.find((step) =>
+            String(step.uses || '').startsWith('actions/checkout'),
+        )
+        assert.equal(checkout.with.ref, '${{ github.ref }}')
+        assert.equal(releaseWorkflow.jobs.release.environment, 'npm')
     })
 
     it('uses npm OIDC trusted publishing without token secrets', () => {
