@@ -2,6 +2,12 @@
 
 本项目通过 GitHub Actions 运行 `semantic-release`，并使用 npm Trusted Publishing（OIDC）发布，不使用 `NPM_TOKEN` 或 `NODE_AUTH_TOKEN`。工作流文件为 `.github/workflows/release.yml`，在 `main` 与 `beta` 分支收到 push 时运行，并绑定受保护 GitHub Environment `npm`（发布前需人工批准）；`semantic-release` 负责版本计算、CHANGELOG、Git tag / GitHub Release 与 npm 发布。`main` 发布前会强制校验已有 `v*` 基线 tag 且不低于 npm 当前 `latest`。
 
+## 人工确认与发布前审计（强制）
+
+- 任何 release 触发（包括但不限于 push `main`/`beta`、打 tag、`workflow_dispatch`、`semantic-release`、`npm publish` 等）前，必须取得用户明确人工确认；未获确认不得触发。
+- 正式推送/触发 release 前必须完成 `git log` 审计（提交范围、breaking 标记与 `Breaking-Review:` 来源、真实破坏面、迁移文档、预计版本与风险），并将审计结果交用户确认；审计记录归档在 `docs/audits/`。
+- 破坏性变更（header `!` 或 footer `BREAKING CHANGE:`）提交/发布前必须取得项目所有者/用户人工确认；`Breaking-Review:` 是人工确认记录，AI 不得自行填写、代写或补造。未获确认的破坏性变更不得提交或发布。
+
 ## 前置配置（npmjs.com，仅首次）
 
 在 npm 包 `@cao-mei-you-ren/postlight_parser` 的 Settings → Trusted Publisher → GitHub Actions 添加：
@@ -31,10 +37,9 @@
 ## 发布步骤
 
 1. 在 npmjs.com 完成上面的 Trusted Publisher 配置；确认远端仓库为 public。
-2. 维护者确认首次版本基线/预发布策略（见上），推送经 Review Gate Pass 的代码到 `main`（正式）或 `beta`（预发布）。
+2. 在取得用户明确人工确认并完成发布前 `git log` 审计（见上）后，维护者确认首次版本基线/预发布策略（见上），推送经 Review Gate Pass 的代码到 `main`（正式）或 `beta`（预发布）。
 3. `.github/workflows/release.yml` 在 push 后等待受保护 Environment `npm` 批准，然后执行完整验证与 `pnpm run release`。
-4. 破坏性变更（header `!` 或 footer `BREAKING CHANGE:`）提交/发布前必须取得项目所有者/用户人工确认；`Breaking-Review:` 是人工确认记录，AI 不得自行填写、代写或补造。未获确认的破坏性变更不得提交或发布。
-5. 观察 GitHub Actions 日志与 npm provenance；如触发失败，检查 npm Trusted Publisher 的仓库/工作流文件名/环境名与实际 workflow 是否完全一致。
+4. 观察 GitHub Actions 日志与 npm provenance；如触发失败，检查 npm Trusted Publisher 的仓库/工作流文件名/环境名与实际 workflow 是否完全一致。
 
 本地验证可运行 `pnpm run release:dry`（不带 OIDC/GitHub 发布权限时可能在后端 auth 检查处停止，此命令不会发布或推送）；本地必须通过 `pnpm run build && pnpm run smoke:build && CI=true pnpm test:node`。
 
