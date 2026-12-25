@@ -33,7 +33,8 @@
 1. 在 npmjs.com 完成上面的 Trusted Publisher 配置；确认远端仓库为 public。
 2. 维护者确认首次版本基线/预发布策略（见上），推送经 Review Gate Pass 的代码到 `main`（正式）或 `beta`（预发布）。
 3. `.github/workflows/release.yml` 在 push 后等待受保护 Environment `npm` 批准，然后执行完整验证与 `pnpm run release`。
-4. 观察 GitHub Actions 日志与 npm provenance；如触发失败，检查 npm Trusted Publisher 的仓库/工作流文件名/环境名与实际 workflow 是否完全一致。
+4. 破坏性变更（header `!` 或 footer `BREAKING CHANGE:`）提交/发布前必须取得项目所有者/用户人工确认；`Breaking-Review:` 是人工确认记录，AI 不得自行填写、代写或补造。未获确认的破坏性变更不得提交或发布。
+5. 观察 GitHub Actions 日志与 npm provenance；如触发失败，检查 npm Trusted Publisher 的仓库/工作流文件名/环境名与实际 workflow 是否完全一致。
 
 本地验证可运行 `pnpm run release:dry`（不带 OIDC/GitHub 发布权限时可能在后端 auth 检查处停止，此命令不会发布或推送）；本地必须通过 `pnpm run build && pnpm run smoke:build && CI=true pnpm test:node`。
 

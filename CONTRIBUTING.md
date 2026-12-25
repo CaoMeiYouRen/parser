@@ -204,6 +204,7 @@ model [described here](https://help.github.com/articles/creating-a-pull-request-
 常用 type：`feat`、`fix`、`docs`、`refactor`、`perf`、`test`、`build`、`ci`、`chore`、`revert`。
 
 - 破坏性变更需在 header 加 `!` 并包含 `BREAKING CHANGE:` footer，同时按规范补充 `Breaking-Review:` 人工确认记录。
+- `Breaking-Review:` 是项目所有者/用户的人工确认记录，只能记录人工确认结果；AI 不得自行填写、代写或补造。破坏性变更未获得用户/维护者明确确认时，不得提交或发布。
 - 提交时由 Husky 触发 `commitlint`（`commitlint-config-cmyr`）校验。
 
 ### Code Reviews
