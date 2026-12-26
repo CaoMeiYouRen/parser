@@ -1,5 +1,19 @@
 # @cao-mei-you-ren/postlight_parser
 
+# [4.0.0](https://github.com/CaoMeiYouRen/parser/compare/v3.0.3...v4.0.0) (2026-12-26)
+
+
+### 🐛 Bug Fixes
+
+* **build:** 对齐 Node 26 工具链与 semantic-release 发布保护 ([e951e3d](https://github.com/CaoMeiYouRen/parser/commit/e951e3d))
+* **ci:** 迁移 pnpm 11 构建脚本配置 ([73dd78c](https://github.com/CaoMeiYouRen/parser/commit/73dd78c))
+* **deps:** 升级 cheerio 与 domutils 修复安全漏洞 ([083c78d](https://github.com/CaoMeiYouRen/parser/commit/083c78d))
+
+
+### 💥 BREAKING CHANGES
+
+* **build:** Node.js 最低要求提升至 26.13.0，并移除旧浏览器构建等能力；迁移路径见 MIGRATION.md 与 RELEASE.md。
+
 # [4.0.0-beta.2](https://github.com/CaoMeiYouRen/parser/compare/v4.0.0-beta.1...v4.0.0-beta.2) (2026-12-25)
 
 
